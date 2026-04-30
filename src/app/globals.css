@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f7f6ef;
+  --foreground: #17201b;
+  --panel: #ffffff;
+  --panel-soft: #e7f2ec;
+  --line: #cfd8ce;
+  --muted: #53605a;
+  --accent: #0d7c65;
+  --accent-strong: #095745;
+  --accent-warm: #c84e2c;
 }
 
 @theme inline {
@@ -12,15 +20,107 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(15, 139, 111, 0.22);
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+input,
+textarea {
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(15, 139, 111, 0.65);
+  box-shadow: 0 0 0 4px rgba(15, 139, 111, 0.12);
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: #17201b;
+  background:
+    linear-gradient(rgba(23, 32, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(135deg, #fbfaf4 0%, #edf5ee 48%, #fff3ed 100%);
+  background-size:
+    42px 42px,
+    42px 42px,
+    auto;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 24px 80px rgba(22, 22, 22, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.top-bar {
+  border-bottom: 1px solid rgba(207, 216, 206, 0.95);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 32px rgba(23, 32, 27, 0.08);
+}
+
+.nav-pill {
+  border: 1px solid #cfd8ce;
+  background: #ffffff;
+  color: #17201b;
+}
+
+.nav-link {
+  border-radius: 999px;
+  color: #53605a;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: #e7f2ec;
+  color: #095745;
+}
+
+.nav-link-active {
+  background: #17201b;
+  color: #ffffff;
+}
+
+.nav-link-active:hover {
+  background: #095745;
+  color: #ffffff;
+}
+
+.eyebrow {
+  color: var(--accent-strong);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid rgba(15, 139, 111, 0.35);
+  outline-offset: 4px;
 }

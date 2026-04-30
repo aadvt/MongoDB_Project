@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Full‑Stack Portfolio (Next.js + MongoDB)
 
-## Getting Started
+A simple portfolio built with Next.js (App Router) using serverless API routes under `src/app/api/*` and MongoDB Atlas via Mongoose.
 
-First, run the development server:
+## Features
+
+Pages:
+- Home
+- Projects
+- Skills
+- Achievements
+- Contact
+
+API routes:
+- `GET /api/profile`
+- `GET /api/projects`
+- `GET /api/skills`
+- `GET /api/achievements`
+- `POST /api/contact`
+
+MongoDB collections (Mongoose models):
+- Profile
+- Project
+- Skill
+- Achievement
+- ContactMessage
+
+## Run locally
+
+1) Install dependencies
+
+```bash
+npm install
+```
+
+2) Create `.env.local`
+
+Copy `.env.example` to `.env.local` and set your MongoDB Atlas connection string:
+
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env.local
+```
+
+Then edit `.env.local`:
+
+```ini
+MONGODB_URI=mongodb+srv://...
+# optional
+MONGODB_DB=portfolio
+```
+
+3) Seed the database
+
+```bash
+npm run seed
+```
+
+4) Start the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1) Push this repo to GitHub.
+2) In Vercel, import the repository.
+3) In **Project → Settings → Environment Variables**, add:
+- `MONGODB_URI`
+- (optional) `MONGODB_DB`
+4) Deploy.
 
-## Learn More
+After the first deploy, run the seed script locally against the same Atlas database (or seed a separate database for production).
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The UI reads from MongoDB at runtime (no hardcoded portfolio data).
+- Contact form submissions are stored in the `ContactMessage` collection.
